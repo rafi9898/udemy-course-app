@@ -1,0 +1,52 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+<main class="container py-4">
+  <div class="page-header mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-semibold small mb-2">My files</p>
+      <h1 class="h2 mb-1">Uploaded documents</h1>
+      <p class="text-secondary mb-0">Files uploaded by <%= currentUser.email %> from Amazon S3.</p>
+    </div>
+    <a href="/upload" class="btn btn-primary">Upload file</a>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-danger" role="alert"><%= error %></div>
+  <% } %>
+
+  <section class="content-panel">
+    <% if (files.length === 0) { %>
+      <div class="empty-state">
+        <h2 class="h5">No files uploaded yet</h2>
+        <p class="text-secondary mb-3">Uploaded files will appear here after they are stored in S3.</p>
+        <a href="/upload" class="btn btn-primary">Upload file</a>
+      </div>
+    <% } else { %>
+      <div class="table-responsive">
+        <table class="table align-middle mb-0">
+          <thead>
+            <tr>
+              <th scope="col">File name</th>
+              <th scope="col">Upload date</th>
+              <th scope="col">File size</th>
+              <th scope="col" class="text-end">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <% files.forEach((file) => { %>
+              <tr>
+                <td><%= file.fileName %></td>
+                <td><%= file.uploadDate ? new Date(file.uploadDate).toLocaleString() : 'Unknown' %></td>
+                <td><%= bugMode ? file.size : (file.size / 1024).toFixed(1) %> KB</td>
+                <td class="text-end">
+                  <a class="btn btn-outline-primary btn-sm" href="/files/download?key=<%= encodeURIComponent(file.key) %>">Download</a>
+                </td>
+              </tr>
+            <% }) %>
+          </tbody>
+        </table>
+      </div>
+    <% } %>
+  </section>
+</main>
+<%- include('partials/footer') %>

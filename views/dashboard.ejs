@@ -1,0 +1,66 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+<main class="container py-4">
+  <div class="page-header mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Dashboard</p>
+      <h1 class="h2 mb-1">Welcome, <%= currentUser.email %></h1>
+      <p class="text-secondary mb-0">Use the portal for ISTQB Foundation labs covering test design, execution, defect reporting and risk-based testing.</p>
+    </div>
+  </div>
+
+  <% if (bugMode) { %>
+    <div class="alert alert-warning" role="alert">
+      BUG_MODE is enabled. Training defects are active for Lab 2 execution and reporting.
+    </div>
+  <% } %>
+
+  <div class="row g-3">
+    <div class="col-md-6">
+      <a class="action-tile" href="/upload">
+        <span class="action-icon">UP</span>
+        <span>
+          <strong>Upload file</strong>
+          <small>Submit PDF, PNG or JPG files to S3.</small>
+        </span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a class="action-tile" href="/files">
+        <span class="action-icon">MY</span>
+        <span>
+          <strong>My files</strong>
+          <small>View upload dates, file sizes and downloads.</small>
+        </span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a class="action-tile" href="/requirements">
+        <span class="action-icon">RQ</span>
+        <span>
+          <strong>Requirements</strong>
+          <small>Review BRs and acceptance criteria for test case design.</small>
+        </span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a class="action-tile" href="/architecture">
+        <span class="action-icon">AR</span>
+        <span>
+          <strong>Architecture</strong>
+          <small>Analyze EC2, S3 and IAM risks for risk-based testing.</small>
+        </span>
+      </a>
+    </div>
+    <div class="col-md-6">
+      <a class="action-tile" href="/testing">
+        <span class="action-icon">TS</span>
+        <span>
+          <strong>Testing scenarios</strong>
+          <small>Use sample scenarios for execution, reporting and prioritization.</small>
+        </span>
+      </a>
+    </div>
+  </div>
+</main>
+<%- include('partials/footer') %>

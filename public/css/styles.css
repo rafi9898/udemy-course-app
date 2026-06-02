@@ -1,0 +1,152 @@
+:root {
+  --portal-border: #d9e2ec;
+  --portal-text: #172033;
+}
+
+body {
+  color: var(--portal-text);
+  min-height: 100vh;
+}
+
+.auth-shell {
+  align-items: center;
+  display: flex;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 1.5rem;
+}
+
+.login-panel,
+.content-panel {
+  background: #fff;
+  border: 1px solid var(--portal-border);
+  border-radius: 8px;
+}
+
+.login-panel {
+  max-width: 430px;
+  padding: 2rem;
+  width: 100%;
+}
+
+.content-panel {
+  padding: 1.5rem;
+}
+
+.page-header {
+  align-items: center;
+  display: flex;
+  gap: 1rem;
+  justify-content: space-between;
+}
+
+.action-tile {
+  align-items: center;
+  background: #fff;
+  border: 1px solid var(--portal-border);
+  border-radius: 8px;
+  color: var(--portal-text);
+  display: flex;
+  gap: 1rem;
+  min-height: 112px;
+  padding: 1.25rem;
+  text-decoration: none;
+  transition: border-color 150ms ease, box-shadow 150ms ease, transform 150ms ease;
+}
+
+.action-tile:hover {
+  border-color: #86b7fe;
+  box-shadow: 0 0.5rem 1.5rem rgb(13 110 253 / 12%);
+  color: var(--portal-text);
+  transform: translateY(-1px);
+}
+
+.action-tile strong,
+.action-tile small {
+  display: block;
+}
+
+.action-icon {
+  align-items: center;
+  background: #e7f1ff;
+  border-radius: 8px;
+  color: #0d6efd;
+  display: inline-flex;
+  flex: 0 0 48px;
+  font-weight: 700;
+  height: 48px;
+  justify-content: center;
+  width: 48px;
+}
+
+.empty-state {
+  padding: 2rem 1rem;
+  text-align: center;
+}
+
+.requirements-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+}
+
+.requirement-card,
+.training-note,
+.scenario-item {
+  background: #fff;
+  border: 1px solid var(--portal-border);
+  border-radius: 8px;
+  padding: 1.25rem;
+}
+
+.requirement-card ul {
+  padding-left: 1.25rem;
+}
+
+.test-design-note {
+  background: #f3f7fb;
+  border-left: 4px solid #198754;
+  border-radius: 4px;
+  color: #334155;
+  padding: 0.75rem;
+}
+
+.architecture-flow {
+  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.architecture-flow span:not(.flow-arrow) {
+  background: #f8fafc;
+  border: 1px solid var(--portal-border);
+  border-radius: 8px;
+  font-weight: 700;
+  min-width: 132px;
+  padding: 0.9rem 1rem;
+  text-align: center;
+}
+
+.flow-arrow {
+  color: #64748b;
+  font-weight: 700;
+}
+
+.scenario-list {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+}
+
+@media (max-width: 576px) {
+  .page-header {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .content-panel,
+  .login-panel {
+    padding: 1.25rem;
+  }
+}

@@ -1,0 +1,38 @@
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm">
+  <div class="container">
+    <a class="navbar-brand fw-semibold" href="/dashboard">Cloud Document Portal</a>
+    <% if (currentUser) { %>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNavigation" aria-controls="mainNavigation" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNavigation">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/dashboard') ? 'active' : '' %>" href="/dashboard">Dashboard</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/upload') ? 'active' : '' %>" href="/upload">Upload file</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/files') ? 'active' : '' %>" href="/files">My files</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/requirements') ? 'active' : '' %>" href="/requirements">Requirements</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/architecture') ? 'active' : '' %>" href="/architecture">Architecture</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link <%= currentPath.startsWith('/testing') ? 'active' : '' %>" href="/testing">Testing</a>
+          </li>
+        </ul>
+        <div class="d-flex align-items-lg-center gap-3">
+          <span class="navbar-text text-white-50"><%= currentUser.email %></span>
+          <form action="/logout" method="post" class="m-0">
+            <button class="btn btn-outline-light btn-sm" type="submit">Logout</button>
+          </form>
+        </div>
+      </div>
+    <% } %>
+  </div>
+</nav>

@@ -1,0 +1,63 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+<main class="container py-4">
+  <div class="page-header mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Lab 3</p>
+      <h1 class="h2 mb-1">AWS architecture</h1>
+      <p class="text-secondary mb-0">Use this view to identify product risks, security risks and testing priorities.</p>
+    </div>
+    <a href="/testing" class="btn btn-outline-primary">Risk scenarios</a>
+  </div>
+
+  <section class="content-panel mb-4">
+    <div class="architecture-flow" aria-label="AWS architecture flow">
+      <span>User</span>
+      <span class="flow-arrow">-&gt;</span>
+      <span>EC2 Application</span>
+      <span class="flow-arrow">-&gt;</span>
+      <span>Amazon S3</span>
+      <span class="flow-arrow">-&gt;</span>
+      <span>IAM Role</span>
+    </div>
+    <p class="text-secondary mb-0 mt-3">The IAM role authorizes the EC2 application to call S3. The flow is shown in the lab-friendly order requested for architecture analysis.</p>
+  </section>
+
+  <div class="row g-3 mb-4">
+    <% architectureComponents.forEach((component) => { %>
+      <div class="col-md-6">
+        <article class="content-panel h-100">
+          <h2 class="h5"><%= component.name %></h2>
+          <p class="mb-0 text-secondary"><%= component.description %></p>
+        </article>
+      </div>
+    <% }) %>
+  </div>
+
+  <section class="content-panel">
+    <h2 class="h5 mb-3">Potential Risks</h2>
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th scope="col">Area</th>
+            <th scope="col">Risk</th>
+            <th scope="col">Priority</th>
+            <th scope="col">Testing approach</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% potentialRisks.forEach((risk) => { %>
+            <tr>
+              <td><%= risk.area %></td>
+              <td><%= risk.risk %></td>
+              <td><span class="badge <%= risk.priority === 'High' ? 'text-bg-danger' : 'text-bg-warning' %>"><%= risk.priority %></span></td>
+              <td><%= risk.testApproach %></td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </section>
+</main>
+<%- include('partials/footer') %>

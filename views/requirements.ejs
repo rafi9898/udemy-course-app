@@ -1,0 +1,55 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+<main class="container py-4">
+  <div class="page-header mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Lab 1</p>
+      <h1 class="h2 mb-1">Requirements and acceptance criteria</h1>
+      <p class="text-secondary mb-0">Use these requirements to design test cases with equivalence partitioning and boundary value analysis.</p>
+    </div>
+    <a href="/testing" class="btn btn-outline-primary">View scenarios</a>
+  </div>
+
+  <section class="content-panel mb-4">
+    <h2 class="h5 mb-3">Test design guidance</h2>
+    <div class="row g-3">
+      <div class="col-md-6">
+        <div class="training-note">
+          <strong>Equivalence Partitioning</strong>
+          <p class="mb-0 text-secondary">Group inputs into valid and invalid classes such as supported file types, unsupported file types, authenticated users and unauthenticated users.</p>
+        </div>
+      </div>
+      <div class="col-md-6">
+        <div class="training-note">
+          <strong>Boundary Value Analysis</strong>
+          <p class="mb-0 text-secondary">Focus on size boundaries around 0 bytes, 1 byte, 5 MB and 5 MB plus 1 byte.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="requirements-grid">
+    <% businessRequirements.forEach((requirement) => { %>
+      <article class="requirement-card">
+        <div class="d-flex justify-content-between gap-3 mb-3">
+          <div>
+            <span class="badge text-bg-primary"><%= requirement.id %></span>
+            <h2 class="h5 mt-3 mb-1"><%= requirement.title %></h2>
+            <p class="mb-0"><%= requirement.statement %></p>
+          </div>
+        </div>
+        <h3 class="h6">Acceptance criteria</h3>
+        <ul class="mb-3">
+          <% requirement.acceptanceCriteria.forEach((criterion) => { %>
+            <li><%= criterion %></li>
+          <% }) %>
+        </ul>
+        <div class="test-design-note">
+          <span class="fw-semibold">Test design note:</span>
+          <%= requirement.testDesignNotes %>
+        </div>
+      </article>
+    <% }) %>
+  </div>
+</main>
+<%- include('partials/footer') %>

@@ -1,0 +1,27 @@
+<%- include('../partials/head', { title }) %>
+<main class="auth-shell">
+  <section class="login-panel shadow-sm">
+    <div class="mb-4">
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Cloud Document Portal</p>
+      <h1 class="h3 mb-2">Sign in</h1>
+      <p class="text-secondary mb-0">Use one of the training accounts to access document upload and download workflows.</p>
+    </div>
+
+    <% if (error) { %>
+      <div class="alert alert-danger" role="alert"><%= error %></div>
+    <% } %>
+
+    <form action="/login" method="post" novalidate>
+      <div class="mb-3">
+        <label for="email" class="form-label">Email address</label>
+        <input class="form-control" id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+      <div class="mb-4">
+        <label for="password" class="form-label">Password</label>
+        <input class="form-control" id="password" name="password" type="password" autocomplete="current-password" required>
+      </div>
+      <button type="submit" class="btn btn-primary w-100">Login</button>
+    </form>
+  </section>
+</main>
+<%- include('../partials/footer') %>

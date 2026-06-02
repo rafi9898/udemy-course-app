@@ -1,0 +1,32 @@
+<%- include('partials/head', { title }) %>
+<%- include('partials/nav') %>
+<main class="container py-4">
+  <div class="page-header mb-4">
+    <div>
+      <p class="text-uppercase text-primary fw-semibold small mb-2">Upload file</p>
+      <h1 class="h2 mb-1">Add a document</h1>
+      <p class="text-secondary mb-0">Allowed file types are PDF, PNG and JPG. Maximum size is 5 MB.</p>
+    </div>
+  </div>
+
+  <% if (error) { %>
+    <div class="alert alert-danger" role="alert"><%= error %></div>
+  <% } %>
+
+  <% if (success) { %>
+    <div class="alert alert-success" role="alert"><%= success %></div>
+  <% } %>
+
+  <section class="content-panel">
+    <form action="/upload" method="post" enctype="multipart/form-data">
+      <div class="mb-3">
+        <label for="document" class="form-label">Choose file</label>
+        <input class="form-control" id="document" name="document" type="file" accept=".pdf,.png,.jpg,.jpeg,application/pdf,image/png,image/jpeg" required>
+        <div class="form-text">PDF, PNG and JPG files only. Maximum 5 MB.</div>
+      </div>
+      <button type="submit" class="btn btn-primary">Upload</button>
+      <a href="/files" class="btn btn-outline-secondary ms-2">View my files</a>
+    </form>
+  </section>
+</main>
+<%- include('partials/footer') %>
